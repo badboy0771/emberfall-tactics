@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emberfall Tactics — Turn-Based Strategy</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="bg-glow"></div>
+<header class="topbar">
+  <div class="brand">
+    <div class="crest">♞</div>
+    <div>
+      <h1>EMBERFALL <span>TACTICS</span></h1>
+      <p>Hold the river crossing. Break the Ashen Legion.</p>
+    </div>
+  </div>
+  <div class="top-stats">
+    <div class="stat"><label>Turn</label><strong id="turnNum">1</strong></div>
+    <div class="stat blue"><label>Your Army</label><strong id="playerCount">6</strong></div>
+    <div class="stat red"><label>Ashen Legion</label><strong id="enemyCount">7</strong></div>
+    <div class="stat"><label>Phase</label><strong id="phaseLabel">Your Move</strong></div>
+  </div>
+  <div class="top-actions">
+    <select id="difficulty" title="Difficulty">
+      <option value="normal">⚔ Normal</option>
+      <option value="hard">🔥 Hard</option>
+      <option value="easy">🌿 Easy</option>
+    </select>
+    <button id="soundBtn" class="ghost-btn" title="Toggle sound">🔊</button>
+    <button id="helpBtn" class="ghost-btn">? How to Play</button>
+    <button id="restartBtn" class="ghost-btn">↻ Restart</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="board-wrap">
+    <div class="objective">
+      <span class="obj-icon">🏆</span>
+      <div><strong>Objective: Rout the Ashen Legion</strong>
+      <small>Blue tiles = movement · Red tiles = attack range · Forests &amp; mountains grant DEF · Forts heal</small></div>
+      <span id="banner" class="banner">Your Turn</span>
+    </div>
+    <div id="board" class="board" aria-label="Battlefield"></div>
+    <div class="board-footer">
+      <div class="legend">
+        <span><i class="sw plain"></i>Plains</span>
+        <span><i class="sw forest"></i>Forest +2 DEF</span>
+        <span><i class="sw mountain"></i>Mountain +3 DEF</span>
+        <span><i class="sw fort"></i>Fort · heals 6</span>
+        <span><i class="sw water"></i>River</span>
+      </div>
+      <div class="turn-actions">
+        <button id="waitBtn" class="wait-btn" disabled>✓ Wait</button>
+        <button id="endTurnBtn" class="end-btn">End Turn ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="sidebar">
+    <section class="card unit-card">
+      <h2>Selected Unit</h2>
+      <div id="unitPanel"></div>
+    </section>
+    <section class="card forecast-card">
+      <h2>Combat Forecast</h2>
+      <div id="forecast"><p class="muted">Hover a red-highlighted enemy to preview damage and counterattack before you commit.</p></div>
+    </section>
+    <section class="card terrain-card">
+      <h2>Terrain</h2>
+      <div id="terrainPanel"><p class="muted">Hover any tile to inspect it.</p></div>
+    </section>
+    <section class="card log-card">
+      <h2>⚔ Battle Log</h2>
+      <div id="log" class="log"></div>
+    </section>
+  </aside>
+</main>
+<section class="roster-strip">
+  <div class="roster-head">
+    <h2>Your Company</h2>
+    <p>Click a unit on the board (or a card below), move on blue tiles, then strike a red target. Units that have acted turn grey.</p>
+  </div>
+  <div id="roster" class="roster"></div>
+</section>
+
+<footer class="foot">
+  <span>♞ Emberfall Tactics — every tile is a decision: high ground, forest cover, river chokes and fort healing all matter.</span>
+  <span>Tip: park your Knight on a fort, screen the Mage with Spearman, and let the Cavalier hunt their Archer.</span>
+</footer>
+
+<div id="helpModal" class="modal hidden">
+  <div class="modal-box">
+    <button id="closeHelp" class="close-x">✕</button>
+    <h2>How to Play</h2>
+    <ol>
+      <li><strong>Select</strong> one of your blue units. Blue tiles show where it can move (terrain costs movement: forest 2, mountain 3, river impassable).</li>
+      <li><strong>Move</strong>, then attack any enemy on a red tile — or press <em>Wait</em>. You may also attack without moving.</li>
+      <li><strong>Terrain defends:</strong> forest +2 DEF, mountain +3 DEF, fort +2 DEF and heals 6 HP at the start of your turn.</li>
+      <li><strong>Counterattacks:</strong> a surviving defender strikes back if you are inside its range. Archers (range 3) and Mages (range 2) avoid most counters.</li>
+      <li><strong>Cleric:</strong> select her, then click a wounded ally in range to heal 14 HP instead of attacking.</li>
+      <li><strong>Level up:</strong> dealing damage earns XP. At 100 XP a unit levels: +4 max HP, +2 ATK, +1 DEF, and a full heal surge of 8 HP.</li>
+      <li><strong>Win</strong> by routing all 7 Ashen Legion units. Lose if your company falls. The enemy AI hunts weak targets, seeks cover, and finishes wounded units — guard your Mage!</li>
+    </ol>
+    <button id="closeHelp2" class="end-btn wide">To Battle ▶</button>
+  </div>
+</div>
+
+<div id="endModal" class="modal hidden">
+  <div class="modal-box end-box">
+    <div id="endIcon" class="end-icon">🏆</div>
+    <h2 id="endTitle">Victory!</h2>
+    <p id="endText"></p>
+    <div id="endStats" class="end-stats"></div>
+    <button id="playAgainBtn" class="end-btn wide">↻ Play Again</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
