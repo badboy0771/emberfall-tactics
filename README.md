@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/badboy0771/emberfall-tactics/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
 [![reward](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/badboy0771/emberfall-tactics/reward.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
 
-A complete turn-based tactics battle in pure HTML/CSS/JavaScript — no dependencies, no build step. Open `index.html` and play.
+A complete turn-based tactics battle in pure HTML/CSS/JavaScript — no dependencies, no build step. Run `node serve.ts` and open http://localhost:8080, or open `game/index.html` directly.
 
 **The Ashen Legion is crossing the river.** You command a company of six — Knight, Cavalier, Archer, Mage, Spearman and Cleric — against seven enemy units on a 12×8 battlefield split by a river with two fort-guarded crossings. Rout them all before they rout you.
 
@@ -30,7 +30,7 @@ Tip: park the Knight on a fort at the crossing, screen Mira the Mage with Bram t
 
 ## Tech
 
-Static site: `index.html` + `app.css` + `app.js`, zero external dependencies. Just open the file or serve the folder with any static host.
+Static site in `game/` (`index.html` + `app.css` + `app.js`), zero external dependencies. `node serve.ts` serves it locally on port 8080 (`--port <n>` to change). `node main.ts` is the make.fun entrypoint: it copies `game/` and `screenshots/` to `/output` (or `$MAKEFUN_OUTPUT_DIR`) and writes `dossier.json` there using the vendored library in `vendor/makefun-game.ts`.
 
 ## License
 
